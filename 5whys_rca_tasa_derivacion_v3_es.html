@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Por Qués — Tasa de Derivación para Embarazos de Alto Riesgo</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f4; color: #1a1a18; line-height: 1.6; }
+.page { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.tag-problem { background: #f0eefd; color: #3c3489; }
+.tag-answer { background: #e1f5ee; color: #085041; }
+
+.card { background: #fff; border: 0.5px solid #e0dfd8; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+
+.dialogue { margin: .75rem 0; }
+.spk { display: flex; align-items: flex-start; gap: 10px; margin-bottom: .75rem; }
+.av { min-width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.av-fa { background: #eeedfe; color: #3c3489; }
+.av-cw { background: #e1f5ee; color: #085041; }
+.av-sv { background: #faeeda; color: #633806; }
+.av-do { background: #e6f1fb; color: #0c447c; }
+.av-mw { background: #faece7; color: #712b13; }
+.av-nr { background: #efefed; color: #888780; }
+.bub { background: #f4f3f0; border-radius: 0 10px 10px 10px; padding: .6rem .9rem; font-size: 14px; line-height: 1.65; flex: 1; border: 0.5px solid #e0dfd8; }
+.narr { font-size: 13px; color: #888780; font-style: italic; margin: .25rem 0 .85rem; padding-left: 44px; line-height: 1.6; }
+
+.pause { background: #eeedfe; border-radius: 8px; padding: .9rem 1.1rem; margin: 1rem 0 0; border: 0.5px solid #afa9ec; }
+.pause-t { font-size: 13px; font-weight: 600; color: #3c3489; margin-bottom: .3rem; }
+.pause-b { font-size: 14px; color: #534ab7; line-height: 1.6; }
+
+.answer-wrap { display: none; margin-top: .85rem; }
+.answer-box { background: #f4f3f0; border-radius: 8px; padding: 1rem 1.1rem; border: 0.5px solid #e0dfd8; }
+.answer-lbl { font-size: 11px; font-weight: 600; color: #888780; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+.answer-txt { font-size: 15px; font-weight: 600; color: #1a1a18; line-height: 1.55; }
+.insight { font-size: 13px; color: #5f5e5a; margin-top: .6rem; line-height: 1.6; padding-top: .6rem; border-top: 0.5px solid #e0dfd8; }
+
+.emerging { background: #e1f5ee; border-radius: 8px; padding: .85rem 1.1rem; margin-top: .75rem; border: 0.5px solid #9fe1cb; }
+.emerging-lbl { font-size: 12px; font-weight: 600; color: #085041; margin-bottom: .3rem; }
+.emerging-q { font-size: 14px; color: #0f6e56; line-height: 1.6; font-style: italic; }
+
+.rootcause { background: #eeedfe; border-radius: 8px; padding: 1.1rem 1.25rem; border: 0.5px solid #afa9ec; margin-top: .85rem; }
+.rootcause-lbl { font-size: 11px; font-weight: 600; color: #534ab7; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+.rootcause-txt { font-size: 15px; font-weight: 600; color: #26215c; line-height: 1.55; }
+.rootcause-note { font-size: 13px; color: #534ab7; margin-top: .6rem; line-height: 1.6; padding-top: .6rem; border-top: 0.5px solid #afa9ec; }
+
+.btn-reveal { display: inline-flex; align-items: center; gap: 6px; margin-top: .85rem; padding: 9px 18px; border-radius: 8px; border: 0.5px solid #afa9ec; background: transparent; font-size: 14px; font-weight: 600; color: #534ab7; cursor: pointer; transition: background .15s; }
+.btn-reveal:hover { background: #eeedfe; }
+.btn-next { display: inline-flex; align-items: center; gap: 6px; margin-top: .85rem; padding: 9px 18px; border-radius: 8px; border: 0.5px solid #d3d1c7; background: #fff; font-size: 14px; font-weight: 600; color: #1a1a18; cursor: pointer; transition: background .15s; }
+.btn-next:hover { background: #f4f3f0; }
+
+.step-hd { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+.step-num { min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.sn-active { background: #eeedfe; color: #3c3489; }
+.step-lbl { font-size: 11px; font-weight: 600; color: #888780; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .3rem; }
+.step-q { font-size: 16px; font-weight: 600; color: #1a1a18; line-height: 1.5; }
+
+.connector { width: 2px; height: 20px; background: #e0dfd8; margin-left: 16px; margin-bottom: -4px; display: none; }
+
+.prog { display: flex; gap: 5px; margin-bottom: 1.75rem; }
+.pd { height: 3px; flex: 1; border-radius: 2px; background: #e0dfd8; transition: background .3s; }
+.pd.done { background: #1d9e75; }
+.pd.active { background: #7f77dd; }
+
+.rca-section { display: none; }
+.rca-section.visible { display: block; }
+
+.chain { display: flex; flex-direction: column; gap: 0; margin: .75rem 0; }
+.ci { display: flex; align-items: flex-start; gap: 10px; }
+.cdot { min-width: 8px; height: 8px; border-radius: 50%; background: #7f77dd; margin-top: 7px; flex-shrink: 0; }
+.cdot.root { background: #085041; }
+.cline { width: 2px; background: #afa9ec; flex-shrink: 0; margin: 0 3px; min-height: 22px; }
+.cline.root { background: transparent; }
+.ctxt { font-size: 13px; color: #1a1a18; line-height: 1.6; padding-bottom: 14px; flex: 1; }
+
+.action-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: .75rem; }
+.ac { border-radius: 8px; padding: .8rem 1rem; border: 0.5px solid #e0dfd8; }
+.ac-bad { background: #fcebeb; border-color: #f7c1c1; }
+.ac-good { background: #e1f5ee; border-color: #9fe1cb; }
+.ac-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .35rem; }
+.ac-bad .ac-lbl { color: #a32d2d; }
+.ac-good .ac-lbl { color: #0f6e56; }
+.ac-txt { font-size: 13px; line-height: 1.55; }
+.ac-bad .ac-txt { color: #791f1f; }
+.ac-good .ac-txt { color: #085041; }
+
+.info-box { background: #eeedfe; border-radius: 8px; padding: .8rem 1.1rem; margin-bottom: 1.5rem; border: 0.5px solid #afa9ec; font-size: 13px; color: #534ab7; line-height: 1.6; }
+
+.leadership-note { background: #e1f5ee; border-radius: 8px; padding: .9rem 1.1rem; margin-top: .75rem; border: 0.5px solid #9fe1cb; }
+.leadership-note-t { font-size: 12px; font-weight: 600; color: #085041; margin-bottom: .3rem; }
+.leadership-note-b { font-size: 13px; color: #0f6e56; line-height: 1.6; }
+
+@media (max-width: 520px) {
+  .action-pair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div style="margin-bottom:.75rem"><span class="tag tag-problem">El problema</span></div>
+    <p style="font-size:16px; font-weight:600; color:#1a1a18; margin-bottom:.5rem; line-height:1.5">Una revisión trimestral de datos en seis sitios distritales muestra que solo el 34% de los embarazos identificados como de alto riesgo son derivados al hospital dentro de la ventana recomendada de 48 horas. La meta regional es del 80%.</p>
+    <p style="font-size:14px; color:#5f5e5a; line-height:1.6">El equipo de liderazgo clínico ha convocado un análisis de causa raíz (ACR). No están investigando un incidente con una sola paciente — están investigando un patrón sistémico. Usted está observando su reunión.</p>
+  </div>
+
+  <div class="info-box">
+    &#9432; Observe cómo cada pregunta emerge de la respuesta anterior. En un verdadero análisis de los 5 Por Qués, el equipo nunca sabe de antemano cuál será la siguiente pregunta.
+  </div>
+
+  <div class="prog" id="prog">
+    <div class="pd active" id="pd1"></div>
+    <div class="pd" id="pd2"></div>
+    <div class="pd" id="pd3"></div>
+    <div class="pd" id="pd4"></div>
+    <div class="pd" id="pd5"></div>
+    <div class="pd" id="pd6"></div>
+  </div>
+
+  <!-- POR QUÉ 1 -->
+  <div id="s1" class="rca-section visible">
+    <div class="card">
+      <div class="step-hd">
+        <div class="step-num sn-active">1</div>
+        <div>
+          <div class="step-lbl">El primer por qué</div>
+          <div class="step-q">¿Por qué la tasa de derivación para embarazos de alto riesgo está tan por debajo de la meta del 80%?</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="spk">
+          <div class="av av-nr">&#9679;</div>
+          <div class="bub" style="background:transparent;border:none;padding:.25rem 0;font-style:italic;color:#888780;font-size:13px;">La facilitadora abre la reunión. Presentes: una supervisora de programa, dos coordinadoras de agentes comunitarias de salud (ACS), una partera y una oficial de datos. El equipo ha revisado los datos trimestrales juntos.</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Estamos en el 34% frente a una meta del 80% — y este patrón es consistente en todos los sitios. Antes de asumir que sabemos por qué, escuchemos a quienes están más cerca del trabajo. Cuando una ACS identifica un embarazo de alto riesgo, ¿qué ocurre en la práctica?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-cw">AC</div>
+          <div class="bub">"Depende de la ACS. Algunas derivan de inmediato. Otras esperan para ver si los signos se resuelven. Algunas derivan, pero la mujer no va. Y siendo honestas — algunas de nuestras ACS no están seguras de cuándo una derivación es realmente necesaria."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Lo veo en los registros. Hay muchos casos de 'se aconsejó monitorear en casa' en situaciones que deberían haber sido derivadas. El patrón es inconsistente — entre sitios y entre ACS individuales."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Entonces tenemos inconsistencia — no un solo fallo, sino una práctica variable en todo el sistema. La pregunta es: ¿qué está generando esa inconsistencia?"</div>
+        </div>
+      </div>
+      <div class="pause">
+        <div class="pause-t">&#9995; Pause y reflexione</div>
+        <div class="pause-b">El equipo ha identificado una práctica inconsistente. ¿Qué escribiría como respuesta al Por Qué 1? ¿Y qué pregunta sugiere esa respuesta hacer a continuación?</div>
+      </div>
+      <button class="btn-reveal" onclick="revealAnswer(1)">&#128065; Revelar la respuesta del equipo</button>
+      <div class="answer-wrap" id="r1">
+        <div class="answer-box">
+          <div class="answer-lbl">Respuesta al Por Qué 1</div>
+          <div class="answer-txt">La práctica de derivación es muy inconsistente — algunas ACS derivan apropiadamente, otras esperan, otras no tienen claridad sobre el umbral para derivar.</div>
+          <div class="insight">El equipo resiste la tentación de saltar a una solución. La inconsistencia es un síntoma, no una causa. La verdadera pregunta es: ¿<em>por qué</em> las ACS toman decisiones tan distintas ante situaciones clínicas similares?</div>
+        </div>
+        <div class="emerging">
+          <div class="emerging-lbl">&#8594; La pregunta que emerge ahora</div>
+          <div class="emerging-q">"¿Por qué la práctica de derivación es tan inconsistente — qué haría que diferentes ACS respondan de manera tan distinta ante signos de alarma similares?"</div>
+        </div>
+        <button class="btn-next" onclick="advance(1)">Continuar la investigación &#8595;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector" id="conn1"></div>
+
+  <!-- POR QUÉ 2 -->
+  <div id="s2" class="rca-section">
+    <div class="card">
+      <div class="step-hd">
+        <div class="step-num sn-active">2</div>
+        <div>
+          <div class="step-lbl">Por Qué 2 — emerge de la respuesta anterior</div>
+          <div class="step-q">¿Por qué la práctica de derivación es tan inconsistente entre las ACS?</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="narr">La oficial de datos presenta los registros de derivación por sitio. La supervisora revisa sus notas de campo de las visitas de este trimestre.</div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"He visitado ocho sitios este trimestre. Las ACS que derivan de manera consistente son en su mayoría las que se formaron con el protocolo revisado de 2022 — o las que han tenido revisiones clínicas de casos recientes con una supervisora. Las ACS que dudan o no están seguras son principalmente las que no han tenido apoyo clínico estructurado en un tiempo."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-do">OD</div>
+          <div class="bub">"Los datos lo respaldan. Los dos sitios con las tasas de derivación más altas tuvieron una sesión de revisión clínica de casos con la supervisora en los últimos seis meses. Los sitios con peor desempeño no han tenido ese tipo de apoyo en más de un año."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Entonces las ACS que han tenido refuerzo clínico práctico y reciente se comportan de manera diferente a las que no lo han tenido. ¿Es esto sobre lo que aprendieron inicialmente — o sobre si ese conocimiento se está manteniendo activo?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-cw">AC</div>
+          <div class="bub">"Ambas cosas, creo. La formación inicial sí cubre los criterios de derivación. Pero sin refuerzo, se diluye. Al cabo de un año, una ACS empieza a depender de su juicio personal en lugar del protocolo — y el juicio personal es mucho más variable."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Y el juicio clínico en la comunidad es muy diferente al de una instalación. Hay menos señales de apoyo, menos respaldo. El protocolo necesita estar vivo y practicado — no ser algo que leyó una vez hace dos años."</div>
+        </div>
+      </div>
+      <div class="pause">
+        <div class="pause-t">&#9995; Pause y reflexione</div>
+        <div class="pause-b">El equipo está viendo un patrón claro: el refuerzo clínico continuo importa, y algunas ACS no lo están recibiendo. ¿Cuál es la respuesta al Por Qué 2 — y qué pregunta plantea?</div>
+      </div>
+      <button class="btn-reveal" onclick="revealAnswer(2)">&#128065; Revelar la respuesta del equipo</button>
+      <div class="answer-wrap" id="r2">
+        <div class="answer-box">
+          <div class="answer-lbl">Respuesta al Por Qué 2</div>
+          <div class="answer-txt">Las ACS que reciben refuerzo clínico regular y práctica basada en casos aplican los criterios de derivación de manera consistente. Las que no tienen apoyo reciente recurren al juicio personal, que varía ampliamente y se deteriora con el tiempo.</div>
+          <div class="insight">Nótese: la respuesta no fue "la formación es mala." Fue más específica — la formación inicial por sí sola no es suficiente. Lo que importa es lo que ocurre en los meses y años siguientes. Eso da forma a la siguiente pregunta.</div>
+        </div>
+        <div class="emerging">
+          <div class="emerging-lbl">&#8594; La pregunta que emerge ahora</div>
+          <div class="emerging-q">"¿Por qué algunas ACS reciben refuerzo clínico continuo y otras no — qué determina si una ACS recibe ese apoyo?"</div>
+        </div>
+        <button class="btn-next" onclick="advance(2)">Continuar la investigación &#8595;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector" id="conn2"></div>
+
+  <!-- POR QUÉ 3 -->
+  <div id="s3" class="rca-section">
+    <div class="card">
+      <div class="step-hd">
+        <div class="step-num sn-active">3</div>
+        <div>
+          <div class="step-lbl">Por Qué 3 — emerge de la respuesta anterior</div>
+          <div class="step-q">¿Por qué algunas ACS reciben refuerzo clínico continuo mientras otras no?</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="narr">Esta pregunta abre una conversación más difícil. A la supervisora se le pregunta directamente sobre su propio rol.</div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Cuando visita un sitio, ¿cómo es realmente esa visita de supervisión? Descríbala."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"Verifico el registro de CPN, compruebo que los partos estén anotados, reviso el registro de insumos, confirmo que los datos estén listos para el informe mensual. Eso ocupa la mayor parte de la visita. Si queda tiempo, converso con la ACS sobre un caso reciente. Pero no está planificado — es lo que sobra."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"¿Hay algo en su lista de verificación específicamente sobre la toma de decisiones clínicas o la práctica de derivación?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"No. El formulario pregunta: ¿se actualizó el registro?, ¿se contaron los insumos?, ¿se enviaron los informes a tiempo? La competencia clínica no está en el formulario. Entonces cuando el tiempo escasea — seis sitios en una semana — la discusión de casos es siempre lo primero que se descarta."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Entonces la visita de supervisión está estructurada en torno al cumplimiento administrativo, no al desarrollo clínico. Son propósitos muy diferentes — y ahora mismo, solo uno de ellos está protegido."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Déjenme preguntarles algo más profundo. Cuando sí ocurre una discusión de casos — ¿qué abarca? ¿La ACS llega a saber qué pasó con una mujer después de que la derivó?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"Esa es una buena pregunta. Casi nunca. Hablamos de lo que la ACS observó y lo que decidió. Pero el resultado — si la mujer fue admitida, qué se encontró en la instalación, si la derivación fue apropiada en retrospectiva — casi nunca tenemos esa información."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-cw">AC</div>
+          <div class="bub">"Entonces la ACS toma una decisión, y luego desaparece en el vacío. Nunca sabe si acertó. No tiene manera de calibrar su juicio frente a lo que realmente ocurrió."</div>
+        </div>
+      </div>
+      <div class="pause">
+        <div class="pause-t">&#9995; Pause y reflexione</div>
+        <div class="pause-b">El equipo ha encontrado dos problemas conectados: el apoyo clínico queda desplazado de las visitas de supervisión, y cuando ocurre, le falta algo esencial — retroalimentación sobre resultados. La ACS toma decisiones de derivación en un circuito cerrado sin señal de retorno. ¿Cuál es la respuesta al Por Qué 3, y qué sugiere preguntar a continuación?</div>
+      </div>
+      <button class="btn-reveal" onclick="revealAnswer(3)">&#128065; Revelar la respuesta del equipo</button>
+      <div class="answer-wrap" id="r3">
+        <div class="answer-box">
+          <div class="answer-lbl">Respuesta al Por Qué 3</div>
+          <div class="answer-txt">El refuerzo clínico queda desplazado de las visitas de supervisión porque el marco de supervisión está construido en torno a tareas administrativas, no al desarrollo clínico. Y cuando sí ocurren discusiones de casos, carecen de datos de resultados — las ACS nunca saben qué pasó después de una derivación, por lo que no pueden reflexionar sobre ni calibrar sus decisiones clínicas.</div>
+          <div class="insight">Este es un hallazgo significativo con dos partes. El equipo ahora necesita entender por qué la supervisión fue diseñada de esta manera — y específicamente por qué nunca se construyó la conexión entre la decisión de la ACS y el resultado en la instalación.</div>
+        </div>
+        <div class="emerging">
+          <div class="emerging-lbl">&#8594; La pregunta que emerge ahora</div>
+          <div class="emerging-q">"¿Por qué la supervisión fue diseñada en torno a tareas administrativas en lugar del desarrollo clínico — y por qué no existe ningún mecanismo para que la retroalimentación de resultados llegue a la ACS?"</div>
+        </div>
+        <button class="btn-next" onclick="advance(3)">Continuar la investigación &#8595;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector" id="conn3"></div>
+
+  <!-- POR QUÉ 4 -->
+  <div id="s4" class="rca-section">
+    <div class="card">
+      <div class="step-hd">
+        <div class="step-num sn-active">4</div>
+        <div>
+          <div class="step-lbl">Por Qué 4 — emerge de la respuesta anterior</div>
+          <div class="step-q">¿Por qué la supervisión fue diseñada en torno a tareas administrativas en lugar del desarrollo clínico — y por qué ninguna retroalimentación de resultados llega a la ACS?</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="narr">La facilitadora ralentiza el ritmo. Esta pregunta trata sobre cómo se relacionan dos niveles de atención — la comunidad y la instalación. La partera y la supervisora tienen algo importante que decir.</div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Tomemos esas dos cosas por separado. Primero: ¿por qué la supervisión se centra en la administración en lugar de la práctica clínica? Y segundo: ¿por qué la información de resultados no fluye de regreso desde la instalación hacia la ACS?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"Sobre la primera pregunta — el rol de supervisión fue diseñado para gestionar un programa. Verificar cumplimiento, compilar datos, reportar hacia arriba. La mentoría clínica nunca fue incorporada al rol. Se asumió que la formación inicial se encargaba de la competencia clínica, y la supervisión se encargaba de la rendición de cuentas del programa. Fueron tratadas como funciones separadas."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Sobre la segunda pregunta — en la instalación, no tenemos ningún sistema para comunicar resultados de vuelta a la ACS que derivó. Cuando llega una mujer derivada, la atendemos. Documentamos en el registro de la instalación. Pero esa información se queda dentro de la instalación. Nunca fue diseñada para regresar a la comunidad."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Entonces la comunidad y la instalación están operando como dos sistemas separados — sin información compartida y sin comunicación estructurada entre ellos."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-cw">AC</div>
+          <div class="bub">"Desde la perspectiva de la ACS, la derivación es una acción de una sola vía. Envía a la mujer y no escucha nada más. No tiene idea de si su juicio clínico fue acertado. Con el tiempo, sin esa retroalimentación, no puede crecer — e incluso puede volverse menos segura, no más."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Y desde nuestro lado en la instalación — nunca sabemos lo que observó la ACS. No conocemos qué signos vio, qué preguntas hizo, qué la llevó a decidir derivar. Esa información también nos haría falta a nosotros. Nos falta la mitad del cuadro clínico."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Entonces no hay aprendizaje compartido entre los dos niveles de atención. Cada uno hace su trabajo sin beneficiarse de lo que el otro sabe. ¿Por qué nunca se construyó esa conexión?"</div>
+        </div>
+      </div>
+      <div class="pause">
+        <div class="pause-t">&#9995; Pause y reflexione</div>
+        <div class="pause-b">El equipo ha identificado que la atención comunitaria y la atención en instalaciones operan sin un circuito de aprendizaje compartido. Ninguno de los sistemas está diseñado para informar al otro. ¿Cuál es la respuesta al Por Qué 4 — y qué sugiere que es la pregunta más profunda que aún queda por hacer?</div>
+      </div>
+      <button class="btn-reveal" onclick="revealAnswer(4)">&#128065; Revelar la respuesta del equipo</button>
+      <div class="answer-wrap" id="r4">
+        <div class="answer-box">
+          <div class="answer-lbl">Respuesta al Por Qué 4</div>
+          <div class="answer-txt">La supervisión fue diseñada para gestionar el cumplimiento del programa, no para desarrollar la competencia clínica. La atención comunitaria y la atención en instalaciones fueron construidas como sistemas separados sin un canal de comunicación estructurado entre ellos — por lo que la información de resultados clínicos nunca llega a la ACS, y las observaciones de la ACS nunca llegan a la instalación. Ningún nivel de atención puede aprender del otro.</div>
+          <div class="insight">El equipo está muy cerca de la causa raíz. La pregunta final es: ¿por qué estos dos niveles de atención fueron diseñados sin una conexión — y de quién es la responsabilidad de liderazgo de construirla?</div>
+        </div>
+        <div class="emerging">
+          <div class="emerging-lbl">&#8594; La pregunta que emerge ahora</div>
+          <div class="emerging-q">"¿Por qué la atención comunitaria y la atención en instalaciones fueron diseñadas sin un circuito de aprendizaje compartido — y de quién es la responsabilidad de liderazgo de construir esa conexión?"</div>
+        </div>
+        <button class="btn-next" onclick="advance(4)">El Por Qué final &#8595;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector" id="conn4"></div>
+
+  <!-- POR QUÉ 5 -->
+  <div id="s5" class="rca-section">
+    <div class="card">
+      <div class="step-hd">
+        <div class="step-num sn-active">5</div>
+        <div>
+          <div class="step-lbl">Por Qué 5 — la pregunta más profunda</div>
+          <div class="step-q">¿Por qué la atención comunitaria y la atención en instalaciones fueron diseñadas sin un circuito de aprendizaje compartido — y de quién es la responsabilidad de construir esa conexión?</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="narr">Este es el Por Qué más difícil — porque pide a los líderes presentes que examinen sus propios roles. La facilitadora sostiene el espacio con cuidado.</div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Seamos honestas sobre esto. El programa de ACS y la instalación existen dentro del mismo sistema de salud, sirviendo a las mismas mujeres. ¿Por qué no funcionan como un sistema conectado?"</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"En parte es historia — los programas se establecieron en momentos distintos, por equipos distintos. El programa comunitario fue diseñado para ampliar el alcance. La instalación fue diseñada para brindar atención clínica. La integración nunca fue el supuesto de partida."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Y en parte porque no existe ningún rol de liderazgo que abarque ambos. La supervisora es dueña del programa de ACS. La instalación tiene su propio liderazgo clínico. Nadie tiene en su descripción de puesto: 'asegurar que el aprendizaje clínico fluya entre estos dos niveles.' Esa brecha de responsabilidad nunca ha sido nombrada."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-cw">AC</div>
+          <div class="bub">"Sin ese liderazgo compartido, ambos lados hacen su trabajo bien por separado — pero la interfaz entre ellos no es responsabilidad de nadie. Y la ACS está trabajando sola en la comunidad, tomando decisiones de alto riesgo, sin retroalimentación y sin nadie que conecte su experiencia con el sistema clínico más amplio."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-fa">FA</div>
+          <div class="bub">"Entonces la causa raíz no es una brecha de conocimiento en la ACS. Es una brecha de liderazgo y diseño a nivel del sistema — nadie ha sido responsable de construir y mantener la conexión clínica entre la atención comunitaria y la atención en instalaciones."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-mw">PA</div>
+          <div class="bub">"Lo que significa que le estamos pidiendo a la ACS que ejerza un juicio clínico sólido, en aislamiento, sin retroalimentación de resultados, sin una mentora clínica, y sin ninguna conexión estructurada con la instalación cuya atención se supone que debe complementar. Eso es pedir mucho."</div>
+        </div>
+        <div class="spk">
+          <div class="av av-sv">SV</div>
+          <div class="bub">"Lo que significa que la pregunta para nosotras — como líderes — no es '¿qué está mal en nuestras ACS?' Es: '¿qué hemos dejado de construir para ellas?'"</div>
+        </div>
+      </div>
+      <div class="pause">
+        <div class="pause-t">&#9995; Pause y reflexione</div>
+        <div class="pause-b">El equipo ha llegado a una causa raíz sobre la responsabilidad de liderazgo y el diseño del sistema. Le pide algo a cada líder en la sala. ¿Cómo escribiría esto como enunciado de causa raíz?</div>
+      </div>
+      <button class="btn-reveal" onclick="revealAnswer(5)">&#128065; Revelar la causa raíz</button>
+      <div class="answer-wrap" id="r5">
+        <div class="rootcause">
+          <div class="rootcause-lbl">Causa raíz</div>
+          <div class="rootcause-txt">La atención comunitaria y la atención en instalaciones fueron diseñadas y han operado como sistemas separados, sin un circuito de aprendizaje compartido y sin responsabilidad de liderazgo sobre la interfaz entre ellos. Las ACS toman decisiones de derivación de alto riesgo sin retroalimentación de resultados, sin mentoría clínica estructurada, y sin una conexión con la instalación cuya atención están llamadas a complementar. Como resultado, el juicio clínico no puede desarrollarse ni autocorregirse con el tiempo — y la práctica de derivación se deteriora silenciosamente en todos los sitios.</div>
+          <div class="rootcause-note">La pregunta que esta causa raíz plantea a cada líder clínico en la sala: ¿quién es responsable de construir la conexión entre estos dos niveles de atención — y cómo sería si alguien asumiera ese rol?</div>
+        </div>
+        <div class="leadership-note" style="margin-top:.85rem;">
+          <div class="leadership-note-t">&#9679; Una nota sobre liderazgo y análisis de causa raíz</div>
+          <div class="leadership-note-b">Observe dónde terminó la investigación. No terminó con una ACS que falla. Terminó con una pregunta de liderazgo: ¿quién es dueño de la interfaz entre la atención comunitaria y la atención en instalaciones? El análisis de causa raíz, bien hecho, siempre revela responsabilidades — no para asignar culpa, sino para aclarar quién tiene el poder y la responsabilidad de cambiar el sistema.</div>
+        </div>
+        <button class="btn-next" onclick="advance(5)">Ver qué hace el equipo a continuación &#8595;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector" id="conn5"></div>
+
+  <!-- ACCIONES + RESUMEN -->
+  <div id="s6" class="rca-section">
+    <div class="card">
+      <div style="margin-bottom:.85rem"><span class="tag tag-answer">De la causa raíz a la acción</span></div>
+      <p style="font-size:14px; color:#5f5e5a; margin-bottom:.75rem; line-height:1.6">Un análisis de los 5 Por Qués solo tiene valor si cambia algo. Observe la diferencia entre una solución superficial y una alineada con la causa raíz real.</p>
+      <div class="action-pair">
+        <div class="ac ac-bad">
+          <div class="ac-lbl">&#10007; Solución superficial</div>
+          <div class="ac-txt">Recordarles a las ACS los criterios de derivación. Agregar la tasa de derivación a sus evaluaciones individuales de desempeño. Volver a capacitar a los sitios con peor rendimiento.</div>
+        </div>
+        <div class="ac ac-good">
+          <div class="ac-lbl">&#10003; Solución sistémica</div>
+          <div class="ac-txt">Asignar a una líder clínica la responsabilidad sobre la interfaz comunidad-instalación. Establecer un protocolo de retroalimentación de derivaciones. Rediseñar la supervisión para incluir revisión de casos con resultados. Crear un canal de aprendizaje compartido entre las ACS y los clínicos de la instalación.</div>
+        </div>
+      </div>
+      <p style="font-size:13px; color:#5f5e5a; margin-top:.9rem; line-height:1.6">La solución superficial presiona a los individuos a rendir mejor dentro de un sistema que nunca fue diseñado para apoyarlos. La solución sistémica construye lo que faltaba — y le da a las ACS el circuito de retroalimentación que necesitan para crecer.</p>
+    </div>
+
+    <div class="card" style="background:#f4f3f0;">
+      <div style="font-size:11px; font-weight:700; color:#888780; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.9rem;">La cadena de por qués — lo que construyó esta investigación</div>
+      <div class="chain">
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot"></div><div class="cline"></div></div>
+          <div class="ctxt"><strong>Problema:</strong> La tasa de derivación es del 34% frente a una meta del 80%, de manera consistente en seis sitios.</div>
+        </div>
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot"></div><div class="cline"></div></div>
+          <div class="ctxt"><strong>Por Qué 1:</strong> La práctica de derivación es muy inconsistente — variable entre ACS y entre sitios.</div>
+        </div>
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot"></div><div class="cline"></div></div>
+          <div class="ctxt"><strong>Por Qué 2:</strong> Las ACS sin refuerzo clínico reciente dependen del juicio personal, que se deteriora y varía ampliamente.</div>
+        </div>
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot"></div><div class="cline"></div></div>
+          <div class="ctxt"><strong>Por Qué 3:</strong> La supervisión está estructurada en torno a tareas administrativas, no al desarrollo clínico — y cuando ocurren discusiones de casos, las ACS no reciben retroalimentación de resultados de la instalación.</div>
+        </div>
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot"></div><div class="cline"></div></div>
+          <div class="ctxt"><strong>Por Qué 4:</strong> La atención comunitaria y la atención en instalaciones operan como sistemas separados sin un canal de información compartido — ningún nivel puede aprender del otro.</div>
+        </div>
+        <div class="ci">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="cdot root"></div><div class="cline root"></div></div>
+          <div class="ctxt" style="color:#085041;"><strong>Causa raíz:</strong> Ningún rol de liderazgo es dueño de la interfaz entre la atención comunitaria y la atención en instalaciones. Sin esa responsabilidad, no hay circuito de aprendizaje compartido, no llega retroalimentación de resultados a las ACS, y no existe ningún mecanismo para que el juicio clínico se desarrolle con el tiempo.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:8px; padding:.9rem 1.1rem; border:0.5px solid #e0dfd8; margin-top:.75rem;">
+        <p style="font-size:13px; font-weight:700; color:#1a1a18; margin-bottom:.4rem;">Lo que esta demostración mostró sobre los 5 Por Qués</p>
+        <p style="font-size:13px; color:#5f5e5a; margin-bottom:.4rem; line-height:1.6">Cada pregunta solo fue posible gracias a la respuesta anterior. La investigación comenzó con una observación sobre el comportamiento de las ACS y terminó con una pregunta sobre la responsabilidad de liderazgo — porque eso es a donde condujo la evidencia.</p>
+        <p style="font-size:13px; color:#5f5e5a; margin:0; line-height:1.6">Un análisis real de los 5 Por Qués puede requerir más o menos de cinco pasos. Deténgase cuando llegue a algo que su organización pueda realmente cambiar — y cuando haya identificado quién tiene el poder y la responsabilidad de cambiarlo.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function revealAnswer(n) {
+  var el = document.getElementById('r' + n);
+  if (el) el.style.display = 'block';
+}
+
+function advance(n) {
+  var conn = document.getElementById('conn' + n);
+  if (conn) conn.style.display = 'block';
+  var next = n + 1;
+  var sec = document.getElementById('s' + next);
+  if (sec) {
+    sec.classList.add('visible');
+    setTimeout(function() {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  }
+  updateProgress(next);
+}
+
+function updateProgress(active) {
+  for (var i = 1; i <= 6; i++) {
+    var d = document.getElementById('pd' + i);
+    if (!d) continue;
+    d.className = 'pd';
+    if (i < active) d.classList.add('done');
+    else if (i === active) d.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
