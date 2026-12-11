@@ -492,7 +492,17 @@
 
 
   function getApiKey() {
-    return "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";
+    // No API key is stored in this page: anyone can read a key in a public page.
+    // Ask for the user's own key and keep it only for this browser tab.
+    let key = sessionStorage.getItem('anthropicApiKey');
+    if (!key) {
+      key = (window.prompt('Enter your Anthropic API key. It is kept only in this browser tab and sent only to api.anthropic.com.') || '').trim();
+      if (!key) {
+        throw new Error('An Anthropic API key is needed to evaluate the statement.');
+      }
+      sessionStorage.setItem('anthropicApiKey', key);
+    }
+    return key;
   }
 
   function selectPill(key, value, el) {
@@ -632,6 +642,9 @@ Evaluate strictly. Return only JSON.`;
       const data = await response.json();
 
       if (data.error) {
+        if (data.error.type === 'authentication_error') {
+          sessionStorage.removeItem('anthropicApiKey');
+        }
         throw new Error(data.error.message || 'API error');
       }
 
